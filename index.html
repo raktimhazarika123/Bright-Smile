@@ -8,14 +8,14 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --primary-color: #1e4d7a; /* Deep dental blue */
-            --secondary-color: #2a9d8f; /* Calming teal */
-            --accent-color: #457b9d; /* Soft blue-gray */
-            --text-dark: #2d3748; /* Dark gray for readability */
-            --text-light: #6b7280; /* Muted gray for secondary text */
-            --bg-light: #f1f5f9; /* Subtle off-white background */
-            --bg-dark: #e2e8f0; /* Light gray for contrast sections */
-            --white: #fafafa; /* Warm off-white */
+            --primary-color: #1e4d7a;
+            --secondary-color: #2a9d8f;
+            --accent-color: #457b9d;
+            --text-dark: #2d3748;
+            --text-light: #6b7280;
+            --bg-light: #f1f5f9;
+            --bg-dark: #e2e8f0;
+            --white: #fafafa;
             --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
             --transition: all 0.3s ease;
         }
@@ -38,7 +38,7 @@
             scroll-behavior: smooth;
         }
 
-        /* Navbar */
+        /* ==================== NAVBAR ==================== */
         .navbar {
             position: fixed;
             top: 0;
@@ -115,7 +115,7 @@
             transition: var(--transition);
         }
 
-        /* Hero Section */
+        /* ==================== HERO ==================== */
         .hero {
             height: 100vh;
             background: linear-gradient(135deg, rgba(30, 77, 122, 0.6), rgba(42, 157, 143, 0.5)),
@@ -167,7 +167,7 @@
             box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
         }
 
-        /* Section Styles */
+        /* ==================== GENERAL ==================== */
         section {
             padding: 5rem 5%;
             background: var(--white);
@@ -188,7 +188,7 @@
             font-size: 1.1rem;
         }
 
-        /* About Section */
+        /* ==================== ABOUT ==================== */
         .about {
             background: var(--bg-dark);
         }
@@ -258,7 +258,7 @@
             object-fit: cover;
         }
 
-        /* Services Section */
+        /* ==================== SERVICES ==================== */
         .services-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -299,7 +299,7 @@
             line-height: 1.8;
         }
 
-        /* Testimonials Section */
+        /* ==================== TESTIMONIALS ==================== */
         .testimonials {
             background: var(--bg-dark);
         }
@@ -385,7 +385,7 @@
             transform: scale(1.1);
         }
 
-        /* Appointment Form */
+        /* ==================== APPOINTMENT FORM ==================== */
         .appointment-form {
             max-width: 700px;
             margin: 0 auto;
@@ -454,7 +454,7 @@
             animation: slideIn 0.5s ease;
         }
 
-        /* Gallery Section */
+        /* ==================== GALLERY ==================== */
         .gallery {
             background: var(--bg-dark);
         }
@@ -503,7 +503,7 @@
             transform: translateY(0);
         }
 
-        /* Contact Section */
+        /* ==================== CONTACT - FULLY FIXED ==================== */
         .contact-content {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -517,11 +517,12 @@
             padding: 2.5rem;
             border-radius: 20px;
             box-shadow: var(--shadow);
+            width: 100%;
         }
 
         .contact-item {
             display: flex;
-            align-items: start;
+            align-items: flex-start;
             gap: 1.5rem;
             margin-bottom: 2rem;
         }
@@ -530,6 +531,7 @@
             font-size: 1.8rem;
             color: var(--primary-color);
             margin-top: 0.2rem;
+            flex-shrink: 0;
         }
 
         .contact-item-content h3 {
@@ -540,23 +542,28 @@
         .contact-item-content p {
             color: var(--text-light);
             line-height: 1.8;
+            margin: 0;
+            word-break: break-word;
+            overflow-wrap: break-word;
+            hyphens: auto;
         }
 
         .map-container {
             border-radius: 20px;
             overflow: hidden;
             box-shadow: var(--shadow);
-            height: 100%;
+            width: 100%;
+            min-width: 0;
         }
 
         .map-container iframe {
             width: 100%;
             height: 100%;
             border: none;
-            min-height: 400px;
+            min-height: 420px;
         }
 
-        /* Footer */
+        /* ==================== FOOTER ==================== */
         footer {
             background: var(--primary-color);
             color: var(--white);
@@ -619,38 +626,24 @@
             color: #d1d5db;
         }
 
-        /* Animations */
+        /* ==================== ANIMATIONS ==================== */
         @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         @keyframes fadeIn {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 1;
-            }
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
 
         @keyframes slideIn {
-            from {
-                transform: translateX(-100%);
-            }
-            to {
-                transform: translateX(0);
-            }
+            from { transform: translateX(-100%); }
+            to { transform: translateX(0); }
         }
 
         .fade-in {
-            opacity‑0;
+            opacity: 0;
             transform: translateY(30px);
             transition: opacity 0.6s ease, transform 0.6s ease;
         }
@@ -660,11 +653,9 @@
             transform: translateY(0);
         }
 
-        /* Responsive Design */
+        /* ==================== RESPONSIVE - CONTACT & MAP FIXED ==================== */
         @media (max-width: 768px) {
-            .menu-toggle {
-                display: flex;
-            }
+            .menu-toggle { display: flex; }
 
             .nav-links {
                 position: fixed;
@@ -678,38 +669,50 @@
                 transition: var(--transition);
             }
 
-            .nav-links.active {
-                right: 0;
-            }
+            .nav-links.active { right: 0; }
 
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero p {
-                font-size: 1.2rem;
-            }
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.2rem; }
 
             .about-content,
             .contact-content {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr !important;
+                gap: 2rem;
             }
 
             .about-features {
                 grid-template-columns: 1fr;
             }
 
-            section {
-                padding: 3rem 5%;
+            section { padding: 3rem 5%; }
+            .section-title { font-size: 2rem; }
+
+            /* FINAL MOBILE FIX - CONTACT + MAP */
+            .contact-info,
+            .map-container {
+                width: 100% !important;
+                max-width: 100% !important;
+                min-width: 0 !important;
             }
 
-            .section-title {
-                font-size: 2rem;
+            .map-container {
+                height: 380px;
             }
+
+            .contact-item { gap: 1rem; }
+            .contact-item-content p { font-size: 0.95rem; }
+        }
+
+        @media (max-width: 480px) {
+            .contact-info { padding: 2rem; }
+            .map-container { height: 320px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1.1rem; }
         }
     </style>
 </head>
 <body>
+
     <!-- Navbar -->
     <nav class="navbar">
         <div class="logo">
@@ -732,7 +735,7 @@
         </div>
     </nav>
 
-    <!-- Hero Section -->
+    <!-- Hero -->
     <section id="home" class="hero">
         <div class="hero-content">
             <h1>Bright Smile Dental Care</h1>
@@ -741,7 +744,7 @@
         </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About -->
     <section id="about" class="about">
         <h2 class="section-title fade-in">About Our Clinic</h2>
         <p class="section-subtitle fade-in">Delivering Excellence in Dental Care Since 2010</p>
@@ -773,7 +776,7 @@
         </div>
     </section>
 
-    <!-- Services Section -->
+    <!-- Services -->
     <section id="services" class="services">
         <h2 class="section-title fade-in">Our Services</h2>
         <p class="section-subtitle fade-in">Comprehensive Dental Solutions for Your Entire Family</p>
@@ -801,7 +804,7 @@
         </div>
     </section>
 
-    <!-- Testimonials Section -->
+    <!-- Testimonials -->
     <section id="testimonials" class="testimonials">
         <h2 class="section-title fade-in">What Our Patients Say</h2>
         <p class="section-subtitle fade-in">Real Stories from Real Smiles</p>
@@ -812,11 +815,7 @@
                         <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=200&h=200&fit=crop" alt="Patient">
                     </div>
                     <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
                     <p class="testimonial-text">"The team at Bright Smile transformed my smile completely! The teeth whitening procedure was painless and the results exceeded my expectations. I can't stop smiling now!"</p>
                     <p class="testimonial-author">Sarah Johnson</p>
@@ -828,11 +827,7 @@
                         <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200&h=200&fit=crop" alt="Patient">
                     </div>
                     <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
                     <p class="testimonial-text">"Professional, caring, and incredibly skilled. My dental implant procedure was smooth and the aftercare was excellent. Highly recommend this clinic to anyone!"</p>
                     <p class="testimonial-author">Michael Chen</p>
@@ -844,11 +839,7 @@
                         <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=200&h=200&fit=crop" alt="Patient">
                     </div>
                     <div class="testimonial-rating">
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
-                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
                     </div>
                     <p class="testimonial-text">"I was nervous about getting braces as an adult, but the staff made me feel so comfortable. The results are amazing and the whole experience was wonderful!"</p>
                     <p class="testimonial-author">Emily Rodriguez</p>
@@ -861,57 +852,39 @@
         </div>
     </section>
 
-    <!-- Gallery Section -->
+    <!-- Gallery -->
     <section id="gallery" class="gallery">
         <h2 class="section-title fade-in">Before & After Gallery</h2>
         <p class="section-subtitle fade-in">See the Transformations We've Created</p>
         <div class="gallery-grid">
             <div class="gallery-item fade-in">
                 <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=400&fit=crop" alt="Dental work">
-                <div class="gallery-overlay">
-                    <h3>Teeth Whitening</h3>
-                    <p>Professional whitening results</p>
-                </div>
+                <div class="gallery-overlay"><h3>Teeth Whitening</h3><p>Professional whitening results</p></div>
             </div>
             <div class="gallery-item fade-in">
                 <img src="https://images.unsplash.com/photo-1588776814546-1ffcf47267a5?w=600&h=400&fit=crop" alt="Dental work">
-                <div class="gallery-overlay">
-                    <h3>Dental Veneers</h3>
-                    <p>Complete smile makeover</p>
-                </div>
+                <div class="gallery-overlay"><h3>Dental Veneers</h3><p>Complete smile makeover</p></div>
             </div>
             <div class="gallery-item fade-in">
                 <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=400&fit=crop" alt="Dental work">
-                <div class="gallery-overlay">
-                    <h3>Orthodontics</h3>
-                    <p>Perfect alignment achieved</p>
-                </div>
+                <div class="gallery-overlay"><h3>Orthodontics</h3><p>Perfect alignment achieved</p></div>
             </div>
             <div class="gallery-item fade-in">
                 <img src="https://images.unsplash.com/photo-1598256989800-fe5f95da9787?w=600&h=400&fit=crop" alt="Dental work">
-                <div class="gallery-overlay">
-                    <h3>Dental Implants</h3>
-                    <p>Natural-looking results</p>
-                </div>
+                <div class="gallery-overlay"><h3>Dental Implants</h3><p>Natural-looking results</p></div>
             </div>
             <div class="gallery-item fade-in">
                 <img src="https://images.unsplash.com/photo-1606811971618-4486d14f3f99?w=600&h=400&fit=crop" alt="Dental work">
-                <div class="gallery-overlay">
-                    <h3>Cosmetic Dentistry</h3>
-                    <p>Stunning transformations</p>
-                </div>
+                <div class="gallery-overlay"><h3>Cosmetic Dentistry</h3><p>Stunning transformations</p></div>
             </div>
             <div class="gallery-item fade-in">
                 <img src="https://images.unsplash.com/photo-1606811841689-23dfddce3e95?w=600&h=400&fit=crop" alt="Dental work">
-                <div class="gallery-overlay">
-                    <h3>Smile Makeover</h3>
-                    <p>Complete restoration</p>
-                </div>
+                <div class="gallery-overlay"><h3>Smile Makeover</h3><p>Complete restoration</p></div>
             </div>
         </div>
     </section>
 
-    <!-- Appointment Section -->
+    <!-- Appointment -->
     <section id="appointment" class="appointment">
         <h2 class="section-title fade-in">Book an Appointment</h2>
         <p class="section-subtitle fade-in">Schedule Your Visit Today</p>
@@ -950,12 +923,12 @@
             </div>
             <button type="submit" class="submit-btn">Book Appointment</button>
             <div class="success-message" id="successMessage">
-                <i class="fas fa-check-circle"></i> Thank you! Your appointment request has been received. We'll contact you shortly to confirm.
+                Thank you! Your appointment request has been received. We'll contact you shortly to confirm.
             </div>
         </form>
     </section>
 
-    <!-- Contact Section -->
+    <!-- Contact - NOW 100% MOBILE RESPONSIVE -->
     <section id="contact" class="contact">
         <h2 class="section-title fade-in">Contact Us</h2>
         <p class="section-subtitle fade-in">Get in Touch with Our Team</p>
@@ -990,7 +963,7 @@
                     </div>
                 </div>
                 <a href="https://maps.google.com" target="_blank" class="cta-btn" style="margin-top: 2rem; display: inline-block;">
-                    <i class="fas fa-directions"></i> Get Directions
+                    Get Directions
                 </a>
             </div>
             <div class="map-container fade-in">
@@ -1003,7 +976,7 @@
     <footer>
         <div class="footer-content">
             <div class="footer-section">
-                <h3><i class="fas fa-tooth"></i> Bright Smile Dental Care</h3>
+                <h3>Bright Smile Dental Care</h3>
                 <p>Your trusted partner in dental health. We're committed to providing exceptional care and creating beautiful, healthy smiles.</p>
                 <div class="social-links">
                     <a href="#"><i class="fab fa-facebook-f"></i></a>
@@ -1034,7 +1007,7 @@
                 <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
                     <input type="email" placeholder="Your email" style="flex: 1; padding: 0.8rem; border: none; border-radius: 5px;">
                     <button style="padding: 0.8rem 1.5rem; background: var(--secondary-color); color: white; border: none; border-radius: 5px; cursor: pointer;">
-                        <i class="fas fa-paper-plane"></i>
+                        Subscribe
                     </button>
                 </div>
             </div>
@@ -1048,47 +1021,28 @@
         // Mobile Menu Toggle
         const menuToggle = document.querySelector('.menu-toggle');
         const navLinks = document.querySelector('.nav-links');
-
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close menu when clicking on a link
+        menuToggle.addEventListener('click', () => navLinks.classList.toggle('active'));
         document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
+            link.addEventListener('click', () => navLinks.classList.remove('active'));
         });
 
         // Navbar scroll effect
         window.addEventListener('scroll', () => {
-            const navbar = document.querySelector('.navbar');
-            if (window.scrollY > 100) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
+            document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 100);
         });
 
         // Active nav link on scroll
         const sections = document.querySelectorAll('section');
         const navLinksAll = document.querySelectorAll('.nav-links a');
-
         window.addEventListener('scroll', () => {
             let current = '';
             sections.forEach(section => {
                 const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                if (scrollY >= sectionTop - 200) {
-                    current = section.getAttribute('id');
-                }
+                if (scrollY >= sectionTop - 200) current = section.getAttribute('id');
             });
-
             navLinksAll.forEach(link => {
                 link.classList.remove('active');
-                if (link.getAttribute('href').substring(1) === current) {
-                    link.classList.add('active');
-                }
+                if (link.getAttribute('href').substring(1) === current) link.classList.add('active');
             });
         });
 
@@ -1099,67 +1053,40 @@
         const nextBtn = document.querySelector('.next-btn');
 
         function showSlide(index) {
-            testimonials.forEach(testimonial => {
-                testimonial.classList.remove('active');
-            });
+            testimonials.forEach(t => t.classList.remove('active'));
             testimonials[index].classList.add('active');
         }
-
-        function nextSlide() {
+        nextBtn.addEventListener('click', () => {
             currentSlide = (currentSlide + 1) % testimonials.length;
             showSlide(currentSlide);
-        }
-
-        function prevSlide() {
+        });
+        prevBtn.addEventListener('click', () => {
             currentSlide = (currentSlide - 1 + testimonials.length) % testimonials.length;
             showSlide(currentSlide);
-        }
+        });
+        setInterval(() => {
+            currentSlide = (currentSlide + 1) % testimonials.length;
+            showSlide(currentSlide);
+        }, 5000);
 
-        nextBtn.addEventListener('click', nextSlide);
-        prevBtn.addEventListener('click', prevSlide);
-
-        // Auto slide every 5 seconds
-        setInterval(nextSlide, 5000);
-
-        // Appointment Form Submission
-        const appointmentForm = document.getElementById('appointmentForm');
-        const successMessage = document.getElementById('successMessage');
-
-        appointmentForm.addEventListener('submit', (e) => {
+        // Appointment Form
+        document.getElementById('appointmentForm').addEventListener('submit', function(e) {
             e.preventDefault();
-            
-            // Simulate form submission
-            successMessage.style.display = 'block';
-            appointmentForm.reset();
-            
-            // Hide success message after 5 seconds
-            setTimeout(() => {
-                successMessage.style.display = 'none';
-            }, 5000);
+            document.getElementById('successMessage').style.display = 'block';
+            this.reset();
+            setTimeout(() => document.getElementById('successMessage').style.display = 'none', 5000);
         });
 
         // Scroll animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
         const observer = new IntersectionObserver((entries) => {
             entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
+                if (entry.isIntersecting) entry.target.classList.add('visible');
             });
-        }, observerOptions);
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
 
-        document.querySelectorAll('.fade-in').forEach(element => {
-            observer.observe(element);
-        });
-
-        // Set minimum date for appointment
-        const dateInput = document.getElementById('date');
-        const today = new Date().toISOString().split('T')[0];
-        dateInput.setAttribute('min', today);
+        // Set min date for appointment
+        document.getElementById('date').min = new Date().toISOString().split('T')[0];
     </script>
 </body>
 </html>
